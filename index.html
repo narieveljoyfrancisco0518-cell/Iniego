@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bliss Beauty Salon & Spa</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #fffaf6;
+    color: #493c36;
+}
+
+body:not(.is-authenticated) > :not(.login-screen) {
+    display: none !important;
+}
+
+.login-screen {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: linear-gradient(rgba(45,30,20,.48), rgba(45,30,20,.48)),
+        url("https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=1600") center/cover;
+}
+
+body.is-authenticated .login-screen {
+    display: none;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 420px;
+    padding: 38px;
+    background: #fffaf6;
+    border-radius: 18px;
+    box-shadow: 0 12px 40px rgba(45,30,20,.25);
+}
+
+.login-card h1 {
+    color: #a77b55;
+    font-size: 30px;
+    margin-bottom: 8px;
+    text-align: center;
+}
+
+.login-card > p {
+    color: #88766b;
+    margin-bottom: 24px;
+    text-align: center;
+}
+
+.login-card label {
+    display: block;
+    margin: 16px 0 7px;
+    font-weight: bold;
+}
+
+.login-card input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #d4c2b2;
+    border-radius: 8px;
+}
+
+.login-card button,
+.logout-button {
+    border: none;
+    background: #a77b55;
+    color: white;
+    cursor: pointer;
+    border-radius: 25px;
+}
+
+.login-card button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 22px;
+    font-weight: bold;
+}
+
+.login-card button:hover,
+.logout-button:hover {
+    background: #86613f;
+}
+
+.login-note {
+    margin: 16px 0 0 !important;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.login-error {
+    margin-top: 12px;
+    color: #a32626;
+    font-size: 14px;
+}
+
+/* NAVIGATION */
+header {
+    background: #fff;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    box-shadow: 0 2px 10px #e9ded5;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #a77b55;
+}
+
+nav a {
+    text-decoration: none;
+    color: #493c36;
+    margin: 10px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #b58a65;
+}
+
+.logout-button {
+    padding: 10px 18px;
+    margin-left: 10px;
+}
+
+/* HERO */
+.hero {
+    min-height: 550px;
+    background: linear-gradient(
+        rgba(45,30,20,.45),
+        rgba(45,30,20,.45)
+    ),
+    url("https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=1600")
+    center/cover;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    padding: 40px;
+}
+
+.hero h1 {
+    font-size: 55px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 19px;
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+.btn {
+    background: #b58a65;
+    color: white;
+    padding: 14px 30px;
+    border-radius: 25px;
+    text-decoration: none;
+    display: inline-block;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: #86613f;
+    transform: translateY(-4px);
+}
+
+/* SECTION */
+.section {
+    padding: 65px 7%;
+    text-align: center;
+}
+
+.section h2 {
+    color: #a77b55;
+    font-size: 34px;
+    margin-bottom: 15px;
+}
+
+.subtitle {
+    color: #88766b;
+    margin-bottom: 35px;
+}
+
+/* SERVICES */
+.services {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+    gap: 25px;
+}
+
+.service-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px #e9ded5;
+    transition: .3s;
+    padding-bottom: 20px;
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+}
+
+.service-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.service-card h3 {
+    margin: 17px 0 10px;
+}
+
+.service-card p {
+    padding: 0 15px;
+    color: #88766b;
+    font-size: 14px;
+    min-height: 40px;
+}
+
+.price {
+    color: #a77b55;
+    font-size: 21px;
+    font-weight: bold;
+    margin: 15px;
+}
+
+.service-card button {
+    background: #b58a65;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 20px;
+    color: white;
+    cursor: pointer;
+}
+
+.service-card button:hover {
+    background: #86613f;
+}
+
+/* ABOUT */
+.about {
+    background: #eee3d7;
+    padding: 70px 10%;
+    text-align: center;
+    line-height: 1.9;
+}
+
+.about h2 {
+    color: #9b704c;
+    margin-bottom: 20px;
+    font-size: 34px;
+}
+
+/* GALLERY */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
+    gap: 20px;
+}
+
+.gallery img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    border-radius: 12px;
+    transition: .3s;
+}
+
+.gallery img:hover {
+    transform: scale(1.04);
+}
+
+/* BOOKING */
+.booking {
+    background: #eee3d7;
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.booking h2 {
+    color: #9b704c;
+    margin-bottom: 20px;
+}
+
+.booking form {
+    max-width: 500px;
+    margin: auto;
+}
+
+.booking input,
+.booking select,
+.booking textarea {
+    width: 100%;
+    padding: 13px;
+    margin: 10px 0;
+    border: 1px solid #d4c2b2;
+    border-radius: 8px;
+    outline: none;
+}
+
+.booking button {
+    background: #a77b55;
+    color: white;
+    border: none;
+    padding: 14px 30px;
+    border-radius: 25px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.booking button:hover {
+    background: #86613f;
+}
+
+/* CONTACT */
+.contact {
+    text-align: center;
+    padding: 55px 20px;
+    line-height: 2;
+}
+
+.contact h2 {
+    color: #a77b55;
+    margin-bottom: 15px;
+}
+
+footer {
+    background: #a77b55;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+/* MOBILE */
+@media(max-width:600px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav {
+        text-align: center;
+    }
+
+    nav a {
+        font-size: 13px;
+        margin: 5px;
+    }
+
+    .logout-button {
+        margin: 8px 0 0;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<main class="login-screen">
+    <form class="login-card" id="loginForm">
+        <h1>Welcome to Bliss</h1>
+        <p>Sign in to enter Bliss Salon & Spa.</p>
+
+        <label for="loginEmail">Email address</label>
+        <input type="email" id="loginEmail" autocomplete="username" required>
+
+        <label for="loginPassword">Password</label>
+        <input type="password" id="loginPassword" autocomplete="current-password" minlength="6" required>
+
+        <p class="login-error" id="loginError" role="alert" hidden></p>
+        <button type="submit">LOG IN</button>
+        <p class="login-note">Demo sign-in only: this static page does not verify accounts. Any valid email and a password of at least 6 characters will continue.</p>
+    </form>
+</main>
+
+<!-- NAVIGATION -->
+<header>
+    <div class="logo">BLISS SALON & SPA</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#booking">Booking</a>
+        <a href="#contact">Contact</a>
+        <button class="logout-button" type="button" onclick="logOut()">Log Out</button>
+    </nav>
+</header>
+
+<!-- HOME -->
+<section class="hero" id="home">
+    <div>
+        <h1>Relax. Refresh. Rejuvenate.</h1>
+        <p>
+            Experience beauty, relaxation, and self-care
+            in one peaceful place.
+            Let us bring out the best version of you.
+        </p>
+        <a href="#booking" class="btn">BOOK AN APPOINTMENT</a>
+    </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section" id="services">
+    <h2>Our Beauty Services</h2>
+    <p class="subtitle">
+        Treat yourself to our relaxing and professional services.
+    </p>
+
+    <div class="services">
+
+        <div class="service-card">
+            <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=600" alt="Hair styling">
+            <h3>Hair Styling</h3>
+            <p>Beautiful haircuts and stylish hairstyles.</p>
+            <div class="price">₱350</div>
+            <button onclick="book('Hair Styling')">Book Now</button>
+        </div>
+
+        <div class="service-card">
+            <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=600" alt="Hair coloring">
+            <h3>Hair Coloring</h3>
+            <p>Give your hair a fresh and beautiful color.</p>
+            <div class="price">₱899</div>
+            <button onclick="book('Hair Coloring')">Book Now</button>
+        </div>
+
+        <div class="service-card">
+            <img src="https://images.unsplash.com/photo-1600334129128-685c5582fd35?w=600" alt="Body massage">
+            <h3>Body Massage</h3>
+            <p>Relax your body and release everyday stress.</p>
+            <div class="price">₱500</div>
+            <button onclick="book('Body Massage')">Book Now</button>
+        </div>
+
+        <div class="service-card">
+            <img src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?w=600" alt="Facial treatment">
+            <h3>Facial Treatment</h3>
+            <p>Refresh your skin with a relaxing facial.</p>
+            <div class="price">₱450</div>
+            <button onclick="book('Facial Treatment')">Book Now</button>
+        </div>
+
+        <div class="service-card">
+            <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=600" alt="Manicure">
+            <h3>Manicure</h3>
+            <p>Beautiful nails with your favorite nail colors.</p>
+            <div class="price">₱200</div>
+            <button onclick="book('Manicure')">Book Now</button>
+        </div>
+
+        <div class="service-card">
+            <img src="https://images.unsplash.com/photo-1632345031435-8727f6897d53?w=600" alt="Pedicure">
+            <h3>Pedicure</h3>
+            <p>Keep your feet clean, fresh, and beautiful.</p>
+            <div class="price">₱250</div>
+            <button onclick="book('Pedicure')">Book Now</button>
+        </div>
+
+        <div class="service-card">
+            <img src="https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?w=600" alt="Makeup">
+            <h3>Professional Makeup</h3>
+            <p>Look stunning for your special occasions.</p>
+            <div class="price">₱799</div>
+            <button onclick="book('Professional Makeup')">Book Now</button>
+        </div>
+
+        <div class="service-card">
+            <img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=600" alt="Spa treatment">
+            <h3>Body Spa</h3>
+            <p>Enjoy a peaceful and refreshing spa experience.</p>
+            <div class="price">₱650</div>
+            <button onclick="book('Body Spa')">Book Now</button>
+        </div>
+
+        <div class="service-card">
+            <img src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?w=600" alt="Hair treatment">
+            <h3>Hair Treatment</h3>
+            <p>Give your hair extra care and nourishment.</p>
+            <div class="price">₱550</div>
+            <button onclick="book('Hair Treatment')">Book Now</button>
+        </div>
+
+        <div class="service-card">
+            <img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?w=600" alt="Skincare">
+            <h3>Skin Care</h3>
+            <p>Enjoy a refreshing skincare experience.</p>
+            <div class="price">₱400</div>
+            <button onclick="book('Skin Care')">Book Now</button>
+        </div>
+
+        <div class="service-card">
+            <img src="https://images.unsplash.com/photo-1519415510236-718bdfcd89c8?w=600" alt="Foot spa">
+            <h3>Foot Spa</h3>
+            <p>Relax and pamper your tired feet.</p>
+            <div class="price">₱300</div>
+            <button onclick="book('Foot Spa')">Book Now</button>
+        </div>
+
+        <div class="service-card">
+            <img src="https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?w=600" alt="Eyebrow styling">
+            <h3>Eyebrow Styling</h3>
+            <p>Shape and define your beautiful eyebrows.</p>
+            <div class="price">₱150</div>
+            <button onclick="book('Eyebrow Styling')">Book Now</button>
+        </div>
+
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+    <h2>About Bliss Salon & Spa</h2>
+    <p>
+        Welcome to Bliss Salon & Spa! We are dedicated
+        to providing beauty, relaxation, and self-care
+        services in a comfortable environment.
+        Our goal is to help every customer feel confident,
+        refreshed, and beautiful. You deserve a moment
+        of relaxation and care.
+    </p>
+</section>
+
+<!-- GALLERY -->
+<section class="section" id="gallery">
+    <h2>Our Salon Gallery</h2>
+    <p class="subtitle">A beautiful space for your beauty and relaxation.</p>
+
+    <div class="gallery">
+        <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=600" alt="Salon interior">
+        <img src="https://images.unsplash.com/photo-1600334129128-685c5582fd35?w=600" alt="Spa room">
+        <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=600" alt="Nail care">
+        <img src="https://images.unsplash.com/photo-1519823551278-64ac92734fb1?w=600" alt="Facial spa">
+    </div>
+</section>
+
+<!-- BOOKING -->
+<section class="booking" id="booking">
+    <h2>Book Your Appointment</h2>
+    <p>Give yourself the care you deserve!</p>
+
+    <form onsubmit="submitBooking(event)">
+        <input type="text" id="name" placeholder="Full Name" required>
+
+        <input type="email" id="email" placeholder="Email Address" required>
+
+        <input type="tel" id="phone" placeholder="Phone Number" required>
+
+        <select id="service" required>
+            <option value="">Select a Service</option>
+            <option>Hair Styling</option>
+            <option>Hair Coloring</option>
+            <option>Body Massage</option>
+            <option>Facial Treatment</option>
+            <option>Manicure</option>
+            <option>Pedicure</option>
+            <option>Professional Makeup</option>
+            <option>Body Spa</option>
+            <option>Hair Treatment</option>
+            <option>Skin Care</option>
+            <option>Foot Spa</option>
+            <option>Eyebrow Styling</option>
+        </select>
+
+        <input type="date" id="date" required>
+
+        <textarea id="message" rows="4"
+        placeholder="Additional Message (Optional)"></textarea>
+
+        <button type="submit">CONFIRM BOOKING</button>
+    </form>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+    <h2>Contact Us</h2>
+    <p>📍 Location: Philippines</p>
+    <p>📧 Email: blisssalon@gmail.com</p>
+    <p>📱 Phone: 0912-345-6789</p>
+    <p>📘 Facebook: Bliss Salon & Spa</p>
+    <p>📸 Instagram: @blisssalonspa</p>
+</section>
+
+<footer>
+    <p>© 2026 Bliss Salon & Spa | All Rights Reserved</p>
+    <p>Relax • Refresh • Rejuvenate ♡</p>
+</footer>
+
+<script>
+const loginSessionKey = "blissSalonSignedIn";
+
+if (sessionStorage.getItem(loginSessionKey) === "true") {
+    document.body.classList.add("is-authenticated");
+}
+
+document.getElementById("loginForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+    sessionStorage.setItem(loginSessionKey, "true");
+    document.body.classList.add("is-authenticated");
+});
+
+function logOut() {
+    sessionStorage.removeItem(loginSessionKey);
+    document.body.classList.remove("is-authenticated");
+    document.getElementById("loginForm").reset();
+    window.scrollTo(0, 0);
+}
+
+function book(service) {
+    document.getElementById("service").value = service;
+    document.getElementById("booking").scrollIntoView();
+}
+
+function submitBooking(event) {
+    event.preventDefault();
+
+    let name = document.getElementById("name").value;
+    let service = document.getElementById("service").value;
+    let date = document.getElementById("date").value;
+
+    alert(
+        "Thank you, " + name + "!\n\n" +
+        "Service: " + service +
+        "\nAppointment Date: " + date +
+        "\n\nYour booking request has been received!"
+    );
+
+    event.target.reset();
+}
+</script>
+
+</body>
+</html>
